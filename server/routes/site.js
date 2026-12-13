@@ -79,7 +79,7 @@ function layout(t, { title, description, body, path = '/', bodyClass = '', scrip
 ${s.site.hero_image ? `<meta property="og:image" content="${e(s.site.hero_image)}">` : ''}<meta name="theme-color" content="${e(b.primary)}">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="/manifest.webmanifest?v=3"><link rel="icon" href="${e(b.favicon_url || '/favicon.svg')}"><link rel="apple-touch-icon" href="/assets/pwa-icon-180.png">
-${fontsLink(b)}<link rel="stylesheet" href="/assets/site.css?v=17">
+${fontsLink(b)}<link rel="stylesheet" href="/assets/site.css?v=18">
 <style>:root{--primary:${e(b.primary)};--accent:${e(b.accent)};--bg:${e(b.background)};--font-h:'${e(b.font_heading)}',Georgia,serif;--font-b:'${e(b.font_body)}',system-ui,sans-serif}</style>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head><body class="${bodyClass}">
@@ -161,7 +161,7 @@ ${gallery.length ? `<section class="section" id="galleria"><div class="wrap"><di
       <a class="link-arrow" href="/servizi#${a}">Listino completo →</a></article>`;
   }).join('')}</div></div></section>
 
-<section class="section about"><div class="wrap about-grid"><div class="about-media${s.site.about_image ? '' : ' about-placeholder'}">${s.site.about_image ? `<img src="${e(s.site.about_image)}" alt="Il salone ${e(s.brand.name)}" loading="lazy">` : ''}</div>
+<section class="section about"><div class="wrap about-grid"><div class="about-media"><img src="${e(s.site.about_image || '/assets/salone-interno.jpg')}" alt="Il salone ${e(s.brand.name)}" loading="lazy"></div>
   <div><p class="eyebrow">Il salone</p><h2>${e(s.site.about_title)}</h2>${paragraphs(s.site.about_text)}${booking ? '<a class="btn btn-primary" href="/prenota">Prenota il tuo appuntamento</a>' : ''}</div></div></section>
 
 ${promos.length ? `<section class="section promos"><div class="wrap"><div class="section-head"><p class="eyebrow">Offerte</p><h2>Promozioni attive</h2></div><div class="card-grid">
