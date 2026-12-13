@@ -22,7 +22,7 @@ test('il seed crea solo anagrafica, operatori segnaposto e accesso, senza dati d
     replaceModule('../server/lib/auth', { hashPassword: p => `isolated-hash:${p}` }),
     replaceModule('../server/lib/notifications', { ensureTemplates: async () => {} }),
     replaceModule('../server/lib/log', { info: () => {} }),
-    replaceModule('../server/lib/service-catalog', { ...realCatalog, preview: async () => ({ token: 't' }), apply: async () => ({ created: 23 }) }),
+    replaceModule('../server/lib/service-catalog', { ...realCatalog, preview: async () => ({ token: 't' }), apply: async () => ({ created: 21 }) }),
   ];
   const oldPassword = process.env.ADMIN_PASSWORD;
   const oldTenant = process.env.DEFAULT_TENANT;
@@ -62,9 +62,9 @@ test('il seed crea solo anagrafica, operatori segnaposto e accesso, senza dati d
   }
 });
 
-test('il catalogo servizi ha 23 voci, tre operatori e nessuna data o assenza precompilata', () => {
+test('il catalogo servizi ha 21 voci, tre operatori e nessuna data o assenza precompilata', () => {
   const catalog = require('../server/lib/service-catalog');
-  assert.equal(catalog.CATALOG.length, 23);
+  assert.equal(catalog.CATALOG.length, 21);
   assert.deepEqual(catalog.ALL_STAFF, ['Luca', 'Chiara', 'Marta']);
   assert.deepEqual(catalog.SPECIAL_OPENINGS, []);
   assert.deepEqual(catalog.KNOWN_ABSENCES, []);

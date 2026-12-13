@@ -79,7 +79,7 @@ function layout(t, { title, description, body, path = '/', bodyClass = '', scrip
 ${s.site.hero_image ? `<meta property="og:image" content="${e(s.site.hero_image)}">` : ''}<meta name="theme-color" content="${e(b.primary)}">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="/manifest.webmanifest?v=3"><link rel="icon" href="${e(b.favicon_url || '/favicon.svg')}"><link rel="apple-touch-icon" href="/assets/pwa-icon-180.png">
-${fontsLink(b)}<link rel="stylesheet" href="/assets/site.css?v=15">
+${fontsLink(b)}<link rel="stylesheet" href="/assets/site.css?v=16">
 <style>:root{--primary:${e(b.primary)};--accent:${e(b.accent)};--bg:${e(b.background)};--font-h:'${e(b.font_heading)}',Georgia,serif;--font-b:'${e(b.font_body)}',system-ui,sans-serif}</style>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head><body class="${bodyClass}">

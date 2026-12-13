@@ -30,7 +30,7 @@ npm install
 npm start          # node server/index.js, porta da PORT (predefinita 3000)
 ```
 
-Richiede la variabile `DATABASE_URL` (PostgreSQL). Al primo avvio il server crea le tabelle (migrazioni) e carica i dati iniziali del salone: anagrafica, tre operatori segnaposto e il catalogo di 23 servizi. Clienti e appuntamenti nascono vuoti.
+Richiede la variabile `DATABASE_URL` (PostgreSQL). Al primo avvio il server crea le tabelle (migrazioni) e carica i dati iniziali del salone: anagrafica, tre operatori segnaposto e il catalogo di 21 servizi. Clienti e appuntamenti nascono vuoti.
 
 Variabili utili: vedi `.env.example` (`ADMIN_PASSWORD`, `PUBLIC_BASE_URL`, `CRON_SECRET`, credenziali email e WhatsApp). In pubblicazione lo schema è gestito dal servizio di hosting: l'avvio verifica soltanto che tabelle e colonne esistano.
 
@@ -39,7 +39,7 @@ Promemoria, richieste di recensione e auguri vengono eseguiti ogni 5 minuti ment
 
 ## Cosa c'è
 
-- **Sito pubblico** generato lato server (SEO, dati strutturati `HairSalon`): servizi donna/uomo/bambino con listino dal gestionale, chi siamo, team, galleria, mappa, contatti, privacy/cookie/condizioni, installazione come app.
+- **Sito pubblico** generato lato server (SEO, dati strutturati `HairSalon`): servizi donna con listino dal gestionale, chi siamo, team, galleria, mappa, contatti, privacy/cookie/condizioni, installazione come app.
 - **Prenotazione online**: servizi multipli, operatore preferito o primo disponibile, solo orari liberi, lista d'attesa, link personale per spostare o annullare.
 - **Gestionale**: agenda (giorno/settimana/mese, trascinamento, posa, blocchi, lista d'attesa), clienti e schede tecniche, cassa con pagamenti misti, sconti e ricevuta PDF, staff e turni, servizi e listino con prezzi per operatore, magazzino, promozioni e fedeltà, messaggi automatici, report, impostazioni.
 - **Ruoli**: Proprietario, Reception, Individuale, Base. I permessi sono verificati sul server.
@@ -48,7 +48,7 @@ Promemoria, richieste di recensione e auguri vengono eseguiti ogni 5 minuti ment
 ## Dati iniziali da verificare con il salone
 
 - **Operatori**: Luca, Chiara e Marta sono segnaposto di fantasia. Si sostituiscono da *Staff*.
-- **Servizi e prezzi**: catalogo standard di 23 servizi. Prezzi, durate, posa e correlati si modificano da *Servizi e listino*; alcune voci hanno importi simbolici da impostare.
+- **Servizi e prezzi**: catalogo standard di 21 servizi. Prezzi, durate, posa e correlati si modificano da *Servizi e listino*; alcune voci hanno importi simbolici da impostare.
 - **Orari**: Martedì–Sabato 08:30–19:00 (lunedì e domenica chiuso). Da *Impostazioni → Orari*.
 - **Foto, logo, recensioni, social**: il logo iniziale è un monogramma; foto del salone, galleria, post Instagram e valutazione Google si caricano da *Sito pubblico*.
 - **Email**: gli invii partono solo dopo aver collegato la casella del salone (vedi `docs/INTEGRAZIONI.md`).

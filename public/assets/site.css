@@ -371,3 +371,18 @@ body:not(.page-book) .hero-facts{color:rgba(255,255,255,.78);font-weight:400}
 body:not(.page-book) .hero-content{width:100%;margin-inline:auto}
 body:not(.page-book) .hero h1{font-variant-numeric:lining-nums}
 @media (max-width:860px){body:not(.page-book) .hero-media img{object-position:88% 8%;opacity:.7}}
+
+/* Pagina prenotazioni: stessa identità della home (blu notte, oro, Cormorant + Jost) */
+body.page-book{background:#f4f1ea}
+body.page-book .page-head{background:#070a14;border-bottom:0;padding:clamp(46px,6vw,72px) 0 clamp(40px,5vw,58px)}
+body.page-book .page-head h1{color:#fff;font-weight:500;font-variant-numeric:lining-nums;letter-spacing:-.02em;font-size:clamp(2.3rem,5.4vw,4rem);text-wrap:balance}
+body.page-book .page-head .eyebrow{color:#c9a96b}
+body.page-book .page-head .lead,body.page-book .page-head p{color:rgba(255,255,255,.78)}
+body.page-book .booking-app{background:#fff;border:1px solid #e6dfd2;box-shadow:0 18px 50px rgba(7,10,20,.1);margin-top:-34px;position:relative}
+body.page-book .booking-app :is(.step-title,h2,h3.step-title){font-family:var(--font-h);font-weight:600;font-variant-numeric:lining-nums}
+body.page-book .booking-app .step-title{font-size:clamp(1.6rem,4.4vw,2.1rem)}
+body.page-book .booking-app .svc-cat{font-family:var(--font-b);color:#8a6d3b}
+body.page-book .booking-app .btn-primary,body.page-book .booking-app button.btn-primary{background:#b08d57;color:#0b0f1c;box-shadow:0 6px 16px rgba(176,141,87,.35)}
+body.page-book .booking-app .seg button[aria-pressed=true]{background:#0f1626;color:#fff}
+body.page-book .booking-app .steps span.on{background:#b08d57}
+body.page-book .booking-app .day b{font-family:var(--font-h);font-weight:600}

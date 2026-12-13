@@ -22,7 +22,7 @@ const STAFF_SCHEDULES = { Luca: WORK_WEEK, Chiara: WORK_WEEK, Marta: WORK_WEEK }
 // Nessuna assenza precompilata: si inseriscono da Staff → Assenze.
 const KNOWN_ABSENCES = [];
 
-// 23 servizi del catalogo (solo donna e bambina), con prezzi, durate, posa, correlati e colori modificabili dal gestionale.
+// 21 servizi del catalogo (solo donna), con prezzi, durate, posa, correlati e colori modificabili dal gestionale.
 // Scelta veloce (quick_pick): Arpège, Colore senza ammoniaca, Riflessante,
 // Balayage, Piega Capelli Corti, Piega Capelli Lunghi, Trattamento Relax, Taglio Donna.
 const CATALOG = [
@@ -50,7 +50,6 @@ const CATALOG = [
   { category: 'Permanente', name: 'Ondulazione', short_name: 'OND', color: '#f6f6f7', price_cents: 3500, work_min: 30, processing_min: 45, mandatory: 'Piega Capelli Corti', gender: 'donna', audience: 'donna', online_bookable: false, staff: ['Luca', 'Chiara'], online_staff: ['Luca'], quick_pick: false },
 
   // PIEGA
-  { category: 'Piega', name: 'Piega bambina', short_name: 'PGB', color: '#9dcf86', price_cents: 1000, work_min: 30, processing_min: 0, mandatory: null, gender: 'donna', audience: 'bambino', online_bookable: true, staff: ['Chiara', 'Marta'], online_staff: ['Chiara', 'Marta'], quick_pick: false },
   { category: 'Piega', name: 'Piega Capelli Corti', short_name: 'PC', color: '#21b346', price_cents: 1200, work_min: 30, processing_min: 0, mandatory: null, gender: 'donna', audience: 'donna', online_bookable: true, staff: ALL_STAFF, online_staff: ['Chiara', 'Marta'], quick_pick: true },
   { category: 'Piega', name: 'Piega Capelli Lunghi', short_name: 'PL', color: '#a1ce33', price_cents: 1400, work_min: 45, processing_min: 0, mandatory: null, gender: 'donna', audience: 'donna', online_bookable: true, staff: ALL_STAFF, online_staff: ['Chiara', 'Marta'], quick_pick: true },
 
@@ -59,9 +58,6 @@ const CATALOG = [
 
   // TAGLIO
   { category: 'Taglio', name: 'Taglio Donna', short_name: 'TD', color: '#e75ca2', price_cents: 1200, work_min: 30, processing_min: 0, mandatory: 'Piega Capelli Lunghi', gender: 'donna', audience: 'donna', online_bookable: true, staff: ['Luca', 'Chiara'], online_staff: ['Luca', 'Chiara'], quick_pick: true },
-
-  // TAGLIO BAMBINI E TEENAGER
-  { category: 'Taglio Bambini e Teenager', name: 'Taglio bambina', short_name: 'TGB', color: '#00b4d8', price_cents: 1700, work_min: 30, processing_min: 0, mandatory: 'Piega bambina', gender: 'donna', audience: 'bambino', online_bookable: true, staff: ['Luca', 'Chiara'], online_staff: ['Luca', 'Chiara'], quick_pick: false },
 
   // TAGLIO UOMO
 

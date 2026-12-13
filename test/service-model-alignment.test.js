@@ -6,10 +6,10 @@ const { randomUUID } = require('node:crypto');
 const catalog = require('../server/lib/service-catalog');
 const pricing = require('../server/lib/service-pricing');
 
-test('catalogo servizi ha esattamente 23 servizi con colori RGB e tempi coerenti', () => {
-  assert.equal(catalog.CATALOG.length, 23);
+test('catalogo servizi ha esattamente 21 servizi con colori RGB e tempi coerenti', () => {
+  assert.equal(catalog.CATALOG.length, 21);
   const names = new Set(catalog.CATALOG.map(s => catalog.norm(s.name)));
-  assert.equal(names.size, 23, 'Nessun nome duplicato nel catalogo');
+  assert.equal(names.size, 21, 'Nessun nome duplicato nel catalogo');
   for (const s of catalog.CATALOG) {
     assert.match(s.color, /^#[0-9a-f]{6}$/i, `Colore HEX non valido per ${s.name}`);
     assert.ok(s.short_name.length >= 2 && s.short_name.length <= 4, `Sigla non valida per ${s.name}`);
@@ -80,7 +80,7 @@ test('scheda servizio, correlati obbligatori, abilitazioni online per operatore 
     ));
     const plan = await catalog.preview(q, tenant);
     const applied = await db.tx(c => catalog.apply(c, tenant, plan.token));
-    assert.equal(applied.created, 23);
+    assert.equal(applied.created, 21);
 
     const router = new Router();
     require('../server/routes/admin-core')(router);
