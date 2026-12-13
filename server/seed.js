@@ -32,7 +32,7 @@ const SETTINGS = {
     hero_image: '/assets/hero-taglio-donna.jpg',
     about_title: 'Una tradizione che continua dal 1954',
     about_text: 'Nel nostro salone a Mottola ci prendiamo cura dei tuoi capelli con taglio, piega, colore e trattamenti. Raccontaci il look che desideri: ti aiutiamo a trovare il servizio più adatto a te.\n\nDal 1954 accogliamo i nostri clienti con attenzione e professionalità, per consigliarti e dedicarci al tuo stile.',
-    about_image: '/assets/salone-interno.jpg',
+    about_image: '',
     show_reviews: false, show_gallery: true, show_staff: true, show_promotions: false, show_giftcards: false,
     giftcard_text: '',
     treatwell_url: '',
