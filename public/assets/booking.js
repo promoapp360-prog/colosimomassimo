@@ -129,7 +129,7 @@
     function stepServices() {
       var auds = ['donna', 'uomo', 'bambino'].filter(function (a) { return S.cat.services.some(function (s) { return matchesAudience(s, a); }); });
       if (!S.audience || auds.indexOf(S.audience) < 0) S.audience = auds[0];
-      var seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Per chi è il servizio' }, auds.map(function (a) {
+      var seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Per chi è il servizio', style: auds.length > 1 ? '' : 'display:none' }, auds.map(function (a) {
         return h('button', { type: 'button', 'aria-pressed': String(S.audience === a), onclick: function () { S.audience = a; S.services = []; render(); } }, AUD[a]);
       }));
       var list = h('div');

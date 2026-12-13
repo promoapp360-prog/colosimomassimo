@@ -386,3 +386,4 @@ body.page-book .booking-app .btn-primary,body.page-book .booking-app button.btn-
 body.page-book .booking-app .seg button[aria-pressed=true]{background:#0f1626;color:#fff}
 body.page-book .booking-app .steps span.on{background:#b08d57}
 body.page-book .booking-app .day b{font-family:var(--font-h);font-weight:600}
+.tabs[hidden]{display:none}

@@ -79,7 +79,7 @@ function layout(t, { title, description, body, path = '/', bodyClass = '', scrip
 ${s.site.hero_image ? `<meta property="og:image" content="${e(s.site.hero_image)}">` : ''}<meta name="theme-color" content="${e(b.primary)}">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="/manifest.webmanifest?v=3"><link rel="icon" href="${e(b.favicon_url || '/favicon.svg')}"><link rel="apple-touch-icon" href="/assets/pwa-icon-180.png">
-${fontsLink(b)}<link rel="stylesheet" href="/assets/site.css?v=16">
+${fontsLink(b)}<link rel="stylesheet" href="/assets/site.css?v=17">
 <style>:root{--primary:${e(b.primary)};--accent:${e(b.accent)};--bg:${e(b.background)};--font-h:'${e(b.font_heading)}',Georgia,serif;--font-b:'${e(b.font_body)}',system-ui,sans-serif}</style>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head><body class="${bodyClass}">
@@ -157,7 +157,7 @@ ${gallery.length ? `<section class="section" id="galleria"><div class="wrap"><di
 <section class="section"><div class="wrap"><div class="section-head"><p class="eyebrow">I nostri servizi</p><h2>Trova il servizio giusto per te</h2></div>
 <div class="aud-grid">${auds.map(a => {
     const list = cat.services.filter(x => x.audience === a).slice(0, 5);
-    return `<article class="aud-card"><h3>${AUD_LABEL[a]}</h3><ul class="price-list">${list.map(x => `<li><span>${e(x.name)}</span><span class="dots"></span><strong>${serviceMoney(x)}</strong></li>`).join('')}</ul>
+    return `<article class="aud-card">${auds.length > 1 ? `<h3>${AUD_LABEL[a]}</h3>` : ''}<ul class="price-list">${list.map(x => `<li><span>${e(x.name)}</span><span class="dots"></span><strong>${serviceMoney(x)}</strong></li>`).join('')}</ul>
       <a class="link-arrow" href="/servizi#${a}">Listino completo →</a></article>`;
   }).join('')}</div></div></section>
 
@@ -211,8 +211,8 @@ async function services(t) {
   const auds = ['donna', 'uomo', 'bambino'].filter(a => cat.services.some(x => x.audience === a));
   const booking = t.modules.booking && t.settings.booking.enabled;
   const body = `<section class="page-head"><div class="wrap"><p class="eyebrow">Listino</p><h1>Servizi e prezzi</h1><p class="lead">Prezzi indicativi: per trattamenti tecnici il preventivo definitivo dipende da lunghezza e quantità dei capelli.</p>
-  <nav class="tabs">${auds.map(a => `<a href="#${a}">${AUD_LABEL[a]}</a>`).join('')}</nav></div></section>
-  <section class="section"><div class="wrap">${auds.map(a => `<div class="aud-block" id="${a}"><h2>${AUD_LABEL[a]}</h2>
+  <nav class="tabs"${auds.length > 1 ? '' : ' hidden'}>${auds.map(a => `<a href="#${a}">${AUD_LABEL[a]}</a>`).join('')}</nav></div></section>
+  <section class="section"><div class="wrap">${auds.map(a => `<div class="aud-block" id="${a}">${auds.length > 1 ? `<h2>${AUD_LABEL[a]}</h2>` : ''}
   ${cat.categories.filter(c => c.audience === a).concat([{ id: null, name: 'Altri servizi' }]).map(c => {
     const list = cat.services.filter(x => x.audience === a && (x.category_id === c.id || (c.id === null && !cat.categories.some(k => k.id === x.category_id))));
     if (!list.length) return '';
@@ -230,19 +230,19 @@ function bookPage(t) {
   const body = `<section class="page-head compact"><div class="wrap"><p class="eyebrow">Prenotazione online</p><h1>Prenota il tuo appuntamento</h1></div></section>
   <section class="section"><div class="wrap narrow"><div id="booking-app" class="booking-app" aria-live="polite"><div class="loading">Caricamento…</div></div>
   <noscript><p>Per prenotare online è necessario JavaScript. In alternativa chiamaci al ${e(t.settings.contact.phone)}.</p></noscript></div></section>`;
-  return layout(t, { title: 'Prenota online', description: `Prenota online da ${t.settings.brand.name}: scegli servizio, giorno e orario disponibili.`, body, path: '/prenota', bodyClass: 'page-book', scripts: ['/assets/booking.js?v=6'] });
+  return layout(t, { title: 'Prenota online', description: `Prenota online da ${t.settings.brand.name}: scegli servizio, giorno e orario disponibili.`, body, path: '/prenota', bodyClass: 'page-book', scripts: ['/assets/booking.js?v=7'] });
 }
 
 function managePage(t) {
   const body = `<section class="page-head compact"><div class="wrap"><p class="eyebrow">La tua prenotazione</p><h1>Gestisci prenotazione</h1></div></section>
   <section class="section"><div class="wrap narrow"><div id="manage-app" class="booking-app" aria-live="polite"><div class="loading">Caricamento…</div></div></div></section>`;
-  return layout(t, { title: 'La tua prenotazione', body, bodyClass: 'page-book', scripts: ['/assets/booking.js?v=3'] });
+  return layout(t, { title: 'La tua prenotazione', body, bodyClass: 'page-book', scripts: ['/assets/booking.js?v=7'] });
 }
 
 function waitlistInvitePage(t) {
   const body = `<section class="page-head compact"><div class="wrap"><p class="eyebrow">Lista d’attesa</p><h1>Conferma il posto</h1></div></section>
   <section class="section"><div class="wrap narrow"><div id="waitlist-invite-app" class="booking-app" aria-live="polite"><div class="loading">Caricamento…</div></div></div></section>`;
-  return layout(t, { title: 'Conferma il posto', body, bodyClass: 'page-book', scripts: ['/assets/booking.js?v=4'] });
+  return layout(t, { title: 'Conferma il posto', body, bodyClass: 'page-book', scripts: ['/assets/booking.js?v=7'] });
 }
 
 function legal(t, kind) {
