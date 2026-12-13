@@ -213,5 +213,23 @@ test('flusso completo', async t => {
     assert.strictEqual((await fetch(base + '/non-esiste')).status, 404);
   });
 
+  await t.test('senza servizio email la prenotazione online arriva comunque nel gestionale', async () => {
+    process.env.GMAIL_ENABLED = 'false';
+    try {
+      const c = (await api('GET', '/api/public/catalog')).data;
+      assert.strictEqual(c.booking.email_required, false);
+      const body = { date, time: '17:00', staff_id: menStaff, services: [piega.id], first_name: 'Elena', last_name: 'Senza', phone: '3331230000', consent_privacy: true, request_key: 'e2e-request-key-0099' };
+      const r = await api('POST', '/api/public/book', body);
+      assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+      assert.strictEqual(r.data.delivery, 'senza_email');
+      const again = await api('POST', '/api/public/book', body);
+      assert.strictEqual(again.status, 200, 'la stessa richiesta non crea un doppione');
+      const ag = (await api('GET', `/api/admin/agenda?from=${date}&to=${date}`, null, { auth: true })).data;
+      const found = await db.many("SELECT a.id, c.first_name FROM appointments a JOIN customers c ON c.id=a.customer_id WHERE c.first_name='Elena'");
+      assert.strictEqual(found.length, 1, 'una sola prenotazione, visibile nel gestionale');
+      assert.ok(ag.appointments.some(a => a.id === found[0].id), 'compare nell\u2019agenda del gestionale');
+    } finally { process.env.GMAIL_ENABLED = 'true'; }
+  });
+
   server.close(); await db.pool.end();
 });

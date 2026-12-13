@@ -1,9 +1,10 @@
 'use strict';
 const db = require('./db'), H = require('./http'), U = require('./util'), booking = require('./booking'), access = require('./customer-access');
 async function create(req, b, customer, staffId) {
-  access.requireMail();
+  // Senza servizio email attivo la prenotazione resta valida: salvata subito, senza codice di verifica.
+  if (customer.email === '') customer.email = null;
   const session = await access.current(req);
-  if (session?.account_id && session.email !== customer.email) throw H.bad('Usa l’email del tuo account oppure esci per prenotare come ospite');
+  if (session?.account_id && customer.email && session.email !== customer.email) throw H.bad('Usa l’email del tuo account oppure esci per prenotare come ospite');
   const key = U.str(b.request_key, { required: true, max: 80, name: 'Identificativo richiesta' });
   if (!/^[\w-]{16,80}$/.test(key)) throw H.bad('Identificativo richiesta non valido');
   const ids = b.services.map(v => U.int(v, { min: 1 }));
@@ -18,9 +19,9 @@ async function create(req, b, customer, staffId) {
       return { appointment: await q.one('SELECT * FROM appointments WHERE tenant_id=$1 AND id=$2', [req.tenant.id, existing.appointment_id]), access: existing, repeated: true };
     }
     // Il modulo pubblico non deve sovrascrivere recapiti o consensi di una scheda importata.
-    await q.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', [`public-client:${req.tenant.id}:${customer.email}`]);
+    await q.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', [`public-client:${req.tenant.id}:${customer.email || U.normPhone(customer.phone)}`]);
     const matches = await q.many(`SELECT id FROM customers WHERE tenant_id=$1 AND NOT anonymized
-      AND lower(email)=$2 AND lower(first_name)=lower($3) AND lower(COALESCE(last_name,''))=lower($4)
+      AND ($2::text IS NULL OR lower(email)=$2) AND lower(first_name)=lower($3) AND lower(COALESCE(last_name,''))=lower($4)
       AND phone_norm=$5 ORDER BY id LIMIT 2`, [req.tenant.id, customer.email, customer.first_name, customer.last_name, U.normPhone(customer.phone)]);
     let customerId = matches.length === 1 ? matches[0].id : null;
     if (!customerId) {
@@ -32,7 +33,7 @@ async function create(req, b, customer, staffId) {
     const requestedStaff = b.requested_staff !== undefined ? Boolean(b.requested_staff) : Boolean(staffId);
     const appointment = await booking.createAppointment({ tenant: req.tenant, date: data.date, time: data.time, serviceIds: ids, staffId,
       customerId, notes: data.notes, requestedStaff, publicMode: true, client: q });
-    const grant = await access.attachBooking(q, req.tenant, appointment, customer.email, data.account_id, { key, hash });
+    const grant = await access.attachBooking(q, req.tenant, appointment, customer.email || '', data.account_id, { key, hash });
     return { appointment, access: grant, repeated: false };
   });
 }

@@ -301,12 +301,12 @@
       function field(name, lab, type, req, auto) { return h('div', { class: 'field' }, h('label', { for: 'f_' + name, text: lab + (req ? ' *' : '') }), h('input', { id: 'f_' + name, name: name, type: type || 'text', required: req, autocomplete: auto || 'off' })); }
       if (compact) f.appendChild(h('div', { class: 'grid2' }, field('time_from', 'Orario desiderato dalle', 'time', true), field('time_to', 'Alle', 'time', false)));
       f.append(h('div', { class: 'grid2' }, field('first_name', 'Nome', 'text', true, 'given-name'), field('last_name', 'Cognome', 'text', !compact, 'family-name')),
-        h('div', { class: 'grid2' }, field('phone', 'Telefono', 'tel', true, 'tel'), field('email', 'Email', 'email', true, 'email')),
+        h('div', { class: 'grid2' }, field('phone', 'Telefono', 'tel', true, 'tel'), field('email', 'Email', 'email', !!S.cat.booking.email_required, 'email')),
         compact ? document.createTextNode('') : h('div', { class: 'field' }, h('label', { for: 'f_notes', text: 'Note per il salone' }), h('textarea', { id: 'f_notes', name: 'notes', rows: '2', maxlength: '500' })),
         h('input', { class: 'hp', name: 'website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' }),
         h('label', { class: 'check' }, h('input', { type: 'checkbox', name: 'consent_privacy', required: true }), h('span', null, 'Ho letto l’', h('a', { href: '/privacy', target: '_blank', text: 'informativa privacy' }), ' e acconsento al trattamento dei dati per gestire la prenotazione. *')),
         h('label', { class: 'check' }, h('input', { type: 'checkbox', name: 'consent_marketing' }), h('span', { text: 'Desidero ricevere offerte e auguri (facoltativo).' })),
-        h('button', { class: 'btn btn-primary btn-lg', type: 'submit', disabled: S.busy || (!compact && !S.cat.booking.customer_email_ready), style: 'width:100%;margin-top:8px' }, S.busy ? 'Invio in corso…' : label));
+        h('button', { class: 'btn btn-primary btn-lg', type: 'submit', disabled: S.busy, style: 'width:100%;margin-top:8px' }, S.busy ? 'Invio in corso…' : label));
       if (!compact && S.customer && S.customer.authenticated && S.customer.mode === 'account') {
         ['first_name','last_name','phone','email'].forEach(function(k){f.elements.namedItem(k).value=S.customer.profile[k]||'';});
         f.elements.namedItem('email').readOnly=true;
@@ -359,8 +359,7 @@
           });
       }, 'Conferma prenotazione');
       mount(root, stepsBar(), h('div', { class: 'step-title', text: 'I tuoi dati' }), recap, errBox(),
-        !S.cat.booking.customer_email_ready ? h('p', { class: 'alert', role: 'status', text: 'Il servizio email del salone è in configurazione. Le nuove prenotazioni online saranno disponibili dopo l’attivazione. Contatta direttamente il salone.' }) : null,
-        h('p', { class: 'muted', text: 'Puoi prenotare senza registrarti. L’email è obbligatoria: riceverai un codice riservato per gestire questo appuntamento.' }),
+        h('p', { class: 'muted', text: S.cat.booking.email_required ? 'Puoi prenotare senza registrarti. L’email è obbligatoria: riceverai un codice riservato per gestire questo appuntamento.' : 'Puoi prenotare senza registrarti. L’email è facoltativa: se vuoi modificare o annullare, contatta direttamente il salone.' }),
         h('p', null, h('a', { href: '/area-clienti', text: 'Hai un account? Accedi all’area clienti' })), form,
         h('div', { class: 'actions' }, h('button', { class: 'btn btn-ghost', onclick: function () { S.step = 3; render(); } }, '← Cambia orario')),
         S.cat.booking.terms ? h('p', { class: 'small muted', text: S.cat.booking.terms }) : null);
@@ -376,9 +375,9 @@
         h('div', { class: 'recap' }, h('dl', null, h('dt', { text: 'Quando' }), h('dd', { text: longDate(b.date) + ' alle ' + b.time }), h('dt', { text: 'Servizi' }), h('dd', { text: b.services.map(function (s) { return s.name; }).join(', ') }),
           h('dt', { text: 'Con' }), h('dd', { text: b.staff || '' }), h('dt', { text: 'Totale' }), h('dd', { text: euro(b.total_cents) }))),
         h('p',null,h('strong',{text:'Riferimento prenotazione: '+r.reference})),
-        h('p', {class:r.delivery==='errore'?'alert':'muted',text:r.delivery_message||(r.delivery==='account'?'Trovi l’appuntamento nella tua area clienti.':r.delivery==='inviato'?'Il codice riservato è stato affidato a Gmail per l’invio. Controlla anche la cartella spam.':'La prenotazione era già stata registrata. Dall’area clienti puoi richiedere un nuovo codice senza riprenotare.')}),
-        h('p',{text:r.delivery==='account'?'Puoi consultare, spostare o annullare questo appuntamento accedendo all’area clienti con email e password.':'Per consultare, spostare o annullare questo appuntamento apri l’area clienti e inserisci il codice ricevuto via email.'}),
-        h('div', { class: 'actions' }, h('a', { class: 'btn btn-ghost', href: '/' }, 'Torna al sito'), h('a', { class: 'btn btn-primary', href: link }, 'Gestisci prenotazione')));
+        h('p', {class:r.delivery==='errore'?'alert':'muted',text:r.delivery_message||(r.delivery==='account'?'Trovi l’appuntamento nella tua area clienti.':r.delivery==='senza_email'?'Il salone ha ricevuto la tua prenotazione. Per spostarla o annullarla contatta direttamente il salone.':r.delivery==='inviato'?'Il codice riservato è stato affidato a Gmail per l’invio. Controlla anche la cartella spam.':'La prenotazione era già stata registrata. Dall’area clienti puoi richiedere un nuovo codice senza riprenotare.')}),
+        r.delivery==='senza_email' ? null : h('p',{text:r.delivery==='account'?'Puoi consultare, spostare o annullare questo appuntamento accedendo all’area clienti con email e password.':'Per consultare, spostare o annullare questo appuntamento apri l’area clienti e inserisci il codice ricevuto via email.'}),
+        h('div', { class: 'actions' }, h('a', { class: 'btn btn-ghost', href: '/' }, 'Torna al sito'), r.delivery==='senza_email' ? null : h('a', { class: 'btn btn-primary', href: link }, 'Gestisci prenotazione')));
     }
 
     Promise.all([api('GET', '/api/public/catalog'),api('GET','/api/customer/me')]).then(function (data) {

@@ -90,7 +90,7 @@ module.exports = function (r) {
     readLimiter(req.ip);
     const t = req.tenant;
     const b = t.settings.booking;
-    return { ...(await publicCatalog(t)), booking: { enabled: t.modules.booking && b.enabled, waitlist_enabled: !!t.modules.waitlist, allow_staff_choice: b.allow_staff_choice, max_advance_days: b.max_advance_days, terms: b.terms, require_approval: b.require_approval, cancel_min_hours: b.cancel_min_hours, customer_email_ready: customerAccess.mailReady() }, today: U.todayLocal() };
+    return { ...(await publicCatalog(t)), booking: { enabled: t.modules.booking && b.enabled, waitlist_enabled: !!t.modules.waitlist, allow_staff_choice: b.allow_staff_choice, max_advance_days: b.max_advance_days, terms: b.terms, require_approval: b.require_approval, cancel_min_hours: b.cancel_min_hours, customer_email_ready: customerAccess.mailReady(), email_required: customerAccess.mailReady() }, today: U.todayLocal() };
   });
 
   r.get('/api/public/availability', async req => {
@@ -136,7 +136,8 @@ module.exports = function (r) {
       first_name: U.str(b.first_name, { required: true, max: 60, name: 'Nome' }),
       last_name: U.str(b.last_name, { required: true, max: 60, name: 'Cognome' }),
       phone: U.phone(b.phone, { required: true }),
-      email: customerAccess.email(b.email),
+      // Con il servizio email attivo l'email è obbligatoria (serve per il codice); senza, è facoltativa.
+      email: customerAccess.mailReady() || U.str(b.email, { max: 200 }) ? customerAccess.email(b.email) : '',
       consent_privacy: U.bool(b.consent_privacy),
       consent_marketing: U.bool(b.consent_marketing),
       audience: ['donna', 'uomo', 'bambino'].includes(b.audience) ? b.audience : null,
@@ -155,7 +156,9 @@ module.exports = function (r) {
       hooks.onCreated(t, appt, { notifyCustomer: !!result.access.account_id });
     }
     let challengeId = null, delivery = result.repeated && !result.access.account_id ? 'gia_richiesta' : 'account', deliveryMessage = null;
-    if (!result.access.account_id && !result.repeated) {
+    if (!result.access.account_id && !result.repeated && !customerAccess.mailReady()) {
+      delivery = 'senza_email';
+    } else if (!result.access.account_id && !result.repeated) {
       try { challengeId = await customerAccess.bookingCode(t, result.access, { appointment: appt }); delivery = 'inviato'; }
       catch (_) { delivery = 'errore'; deliveryMessage = 'Prenotazione salvata, ma email non inviata. Non ripetere la prenotazione: richiedi un nuovo codice dall’area clienti o contatta il salone.'; }
     }

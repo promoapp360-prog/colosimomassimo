@@ -106,7 +106,7 @@ async function owned(req, id, q = db) {
 }
 async function attachBooking(q, t, a, recipient, accountId = null, request = {}) {
   return q.one(`INSERT INTO customer_booking_access(tenant_id,appointment_id,account_id,recipient_email,reference,request_key,request_hash)
-    VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING *`, [t.id, a.id, accountId, email(recipient), U.token(9), request.key || null, request.hash || null]);
+    VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING *`, [t.id, a.id, accountId, recipient ? email(recipient) : '', U.token(9), request.key || null, request.hash || null]);
 }
 async function bookingCode(t, access, { appointment = null } = {}) {
   let bookingSummary = null;
