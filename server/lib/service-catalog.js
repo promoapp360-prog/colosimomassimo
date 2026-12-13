@@ -27,35 +27,35 @@ const KNOWN_ABSENCES = [];
 // Balayage, Piega Capelli Corti, Piega Capelli Lunghi, Trattamento Relax, Taglio Donna.
 const CATALOG = [
   // ACCONCIATURA
-  { category: 'Acconciatura', name: 'Acconciatura', short_name: 'ACC', color: '#d1add4', price_cents: 3000, work_min: 30, processing_min: 0, mandatory: null, gender: 'unisex', audience: 'donna', online_bookable: false, staff: ['Luca'], online_staff: ['Luca'], quick_pick: false },
-  { category: 'Acconciatura', name: 'Acconciatura Sposa', short_name: 'ACS', color: '#e75ca2', price_cents: 25000, work_min: 105, processing_min: 0, mandatory: null, gender: 'unisex', audience: 'donna', online_bookable: false, staff: ['Luca', 'Chiara'], online_staff: [], quick_pick: false },
-  { category: 'Acconciatura', name: 'Acconciatura Sposa + 1 prova', short_name: 'ASP', color: '#9e76b2', price_cents: 100, work_min: 60, processing_min: 0, mandatory: null, gender: 'unisex', audience: 'donna', online_bookable: false, staff: ['Luca'], online_staff: [], quick_pick: false },
+  { category: 'Acconciatura', name: 'Acconciatura', short_name: 'ACC', color: '#d1add4', price_cents: 3000, work_min: 30, processing_min: 0, mandatory: null, gender: 'donna', audience: 'donna', online_bookable: false, staff: ['Luca'], online_staff: ['Luca'], quick_pick: false },
+  { category: 'Acconciatura', name: 'Acconciatura Sposa', short_name: 'ACS', color: '#e75ca2', price_cents: 25000, work_min: 105, processing_min: 0, mandatory: null, gender: 'donna', audience: 'donna', online_bookable: false, staff: ['Luca', 'Chiara'], online_staff: [], quick_pick: false },
+  { category: 'Acconciatura', name: 'Acconciatura Sposa + 1 prova', short_name: 'ASP', color: '#9e76b2', price_cents: 100, work_min: 60, processing_min: 0, mandatory: null, gender: 'donna', audience: 'donna', online_bookable: false, staff: ['Luca'], online_staff: [], quick_pick: false },
 
   // BARBA
 
   // COLORE
   { category: 'Colore', name: 'Arpège', short_name: 'ARP', color: '#f7cd09', price_cents: 7000, work_min: 60, processing_min: 30, mandatory: 'Piega Capelli Lunghi', gender: 'donna', audience: 'donna', online_bookable: true, staff: ['Luca'], online_staff: [], quick_pick: true },
   { category: 'Colore', name: 'Colore senza ammoniaca', short_name: 'CSA', color: '#f11a1f', price_cents: 2600, work_min: 30, processing_min: 30, mandatory: 'Piega Capelli Lunghi', gender: 'donna', audience: 'donna', online_bookable: true, staff: ALL_STAFF, online_staff: ['Chiara', 'Marta'], quick_pick: true },
-  { category: 'Colore', name: 'Colore vegano', short_name: 'CVE', color: '#a1ce33', price_cents: 3000, work_min: 30, processing_min: 30, mandatory: 'Piega Capelli Lunghi', gender: 'unisex', audience: 'donna', online_bookable: false, staff: ALL_STAFF, online_staff: ['Chiara', 'Marta'], quick_pick: false },
+  { category: 'Colore', name: 'Colore vegano', short_name: 'CVE', color: '#a1ce33', price_cents: 3000, work_min: 30, processing_min: 30, mandatory: 'Piega Capelli Lunghi', gender: 'donna', audience: 'donna', online_bookable: false, staff: ALL_STAFF, online_staff: ['Chiara', 'Marta'], quick_pick: false },
   { category: 'Colore', name: 'Riflessante', short_name: 'RIF', color: '#e1be40', price_cents: 2000, work_min: 30, processing_min: 15, mandatory: 'Piega Capelli Lunghi', gender: 'donna', audience: 'donna', online_bookable: true, staff: ALL_STAFF, online_staff: ['Chiara', 'Marta'], quick_pick: true },
 
   // COLPI DI SOLE
   { category: 'Colpi di Sole', name: 'Balayage', short_name: 'BAL', color: '#f7cd09', price_cents: 6000, work_min: 60, processing_min: 15, mandatory: 'Riflessante', gender: 'donna', audience: 'donna', online_bookable: true, staff: ['Luca', 'Chiara'], online_staff: ['Luca', 'Chiara'], quick_pick: true },
-  { category: 'Colpi di Sole', name: 'Decolorazione', short_name: 'DEC', color: '#21b346', price_cents: 2500, work_min: 30, processing_min: 45, mandatory: null, gender: 'unisex', audience: 'donna', online_bookable: false, staff: ['Luca', 'Chiara', 'Marta'], online_staff: ['Marta'], quick_pick: false },
+  { category: 'Colpi di Sole', name: 'Decolorazione', short_name: 'DEC', color: '#21b346', price_cents: 2500, work_min: 30, processing_min: 45, mandatory: null, gender: 'donna', audience: 'donna', online_bookable: false, staff: ['Luca', 'Chiara', 'Marta'], online_staff: ['Marta'], quick_pick: false },
 
   // EXTENSION CAPELLI
   { category: 'Extension Capelli', name: 'Extension', short_name: 'EXT', color: '#ff8c42', price_cents: 350, work_min: 120, processing_min: 0, mandatory: null, gender: 'donna', audience: 'donna', online_bookable: false, staff: ['Luca', 'Chiara'], online_staff: [], quick_pick: false },
 
   // PERMANENTE
-  { category: 'Permanente', name: 'Ondulazione', short_name: 'OND', color: '#f6f6f7', price_cents: 3500, work_min: 30, processing_min: 45, mandatory: 'Piega Capelli Corti', gender: 'unisex', audience: 'donna', online_bookable: false, staff: ['Luca', 'Chiara'], online_staff: ['Luca'], quick_pick: false },
+  { category: 'Permanente', name: 'Ondulazione', short_name: 'OND', color: '#f6f6f7', price_cents: 3500, work_min: 30, processing_min: 45, mandatory: 'Piega Capelli Corti', gender: 'donna', audience: 'donna', online_bookable: false, staff: ['Luca', 'Chiara'], online_staff: ['Luca'], quick_pick: false },
 
   // PIEGA
-  { category: 'Piega', name: 'Piega bambina', short_name: 'PGB', color: '#9dcf86', price_cents: 1000, work_min: 30, processing_min: 0, mandatory: null, gender: 'unisex', audience: 'bambino', online_bookable: true, staff: ['Chiara', 'Marta'], online_staff: ['Chiara', 'Marta'], quick_pick: false },
-  { category: 'Piega', name: 'Piega Capelli Corti', short_name: 'PC', color: '#21b346', price_cents: 1200, work_min: 30, processing_min: 0, mandatory: null, gender: 'unisex', audience: 'donna', online_bookable: true, staff: ALL_STAFF, online_staff: ['Chiara', 'Marta'], quick_pick: true },
-  { category: 'Piega', name: 'Piega Capelli Lunghi', short_name: 'PL', color: '#a1ce33', price_cents: 1400, work_min: 45, processing_min: 0, mandatory: null, gender: 'unisex', audience: 'donna', online_bookable: true, staff: ALL_STAFF, online_staff: ['Chiara', 'Marta'], quick_pick: true },
+  { category: 'Piega', name: 'Piega bambina', short_name: 'PGB', color: '#9dcf86', price_cents: 1000, work_min: 30, processing_min: 0, mandatory: null, gender: 'donna', audience: 'bambino', online_bookable: true, staff: ['Chiara', 'Marta'], online_staff: ['Chiara', 'Marta'], quick_pick: false },
+  { category: 'Piega', name: 'Piega Capelli Corti', short_name: 'PC', color: '#21b346', price_cents: 1200, work_min: 30, processing_min: 0, mandatory: null, gender: 'donna', audience: 'donna', online_bookable: true, staff: ALL_STAFF, online_staff: ['Chiara', 'Marta'], quick_pick: true },
+  { category: 'Piega', name: 'Piega Capelli Lunghi', short_name: 'PL', color: '#a1ce33', price_cents: 1400, work_min: 45, processing_min: 0, mandatory: null, gender: 'donna', audience: 'donna', online_bookable: true, staff: ALL_STAFF, online_staff: ['Chiara', 'Marta'], quick_pick: true },
 
   // STIRATURA CAPELLI
-  { category: 'Stiratura Capelli', name: 'Trattamento Relax', short_name: 'RLX', color: '#499ed3', price_cents: 3500, work_min: 30, processing_min: 30, mandatory: 'Piega Capelli Lunghi', gender: 'unisex', audience: 'donna', online_bookable: false, staff: ['Luca', 'Marta'], online_staff: [], quick_pick: true },
+  { category: 'Stiratura Capelli', name: 'Trattamento Relax', short_name: 'RLX', color: '#499ed3', price_cents: 3500, work_min: 30, processing_min: 30, mandatory: 'Piega Capelli Lunghi', gender: 'donna', audience: 'donna', online_bookable: false, staff: ['Luca', 'Marta'], online_staff: [], quick_pick: true },
 
   // TAGLIO
   { category: 'Taglio', name: 'Taglio Donna', short_name: 'TD', color: '#e75ca2', price_cents: 1200, work_min: 30, processing_min: 0, mandatory: 'Piega Capelli Lunghi', gender: 'donna', audience: 'donna', online_bookable: true, staff: ['Luca', 'Chiara'], online_staff: ['Luca', 'Chiara'], quick_pick: true },
@@ -67,11 +67,11 @@ const CATALOG = [
 
   // TRATTAMENTI PER CUTE E CAPELLO
   { category: 'Trattamenti per cute e capello', name: 'Keratina', short_name: 'KER', color: '#f6f6f7', price_cents: 100, work_min: 45, processing_min: 30, mandatory: null, gender: 'donna', audience: 'donna', online_bookable: true, staff: ['Luca', 'Chiara'], online_staff: ['Luca', 'Chiara'], quick_pick: false },
-  { category: 'Trattamenti per cute e capello', name: 'Maschera per Capelli', short_name: 'MSC', color: '#499ed3', price_cents: 300, work_min: 15, processing_min: 0, mandatory: null, gender: 'unisex', audience: 'donna', online_bookable: true, staff: ['Chiara', 'Marta'], online_staff: ['Chiara', 'Marta'], quick_pick: false },
-  { category: 'Trattamenti per cute e capello', name: 'Trattamento di keratina e piega corta', short_name: 'KPC', color: '#0c0249', price_cents: 8000, work_min: 90, processing_min: 0, mandatory: 'Piega Capelli Corti', gender: 'unisex', audience: 'donna', online_bookable: true, staff: ['Luca', 'Chiara'], online_staff: ['Luca', 'Chiara'], quick_pick: false },
-  { category: 'Trattamenti per cute e capello', name: 'Trattamento di keratina e piega media', short_name: 'KPM', color: '#0c0249', price_cents: 13000, work_min: 120, processing_min: 0, mandatory: 'Piega Capelli Lunghi', gender: 'unisex', audience: 'donna', online_bookable: true, staff: ['Luca', 'Chiara', 'Marta'], online_staff: ['Luca', 'Chiara', 'Marta'], quick_pick: false },
+  { category: 'Trattamenti per cute e capello', name: 'Maschera per Capelli', short_name: 'MSC', color: '#499ed3', price_cents: 300, work_min: 15, processing_min: 0, mandatory: null, gender: 'donna', audience: 'donna', online_bookable: true, staff: ['Chiara', 'Marta'], online_staff: ['Chiara', 'Marta'], quick_pick: false },
+  { category: 'Trattamenti per cute e capello', name: 'Trattamento di keratina e piega corta', short_name: 'KPC', color: '#0c0249', price_cents: 8000, work_min: 90, processing_min: 0, mandatory: 'Piega Capelli Corti', gender: 'donna', audience: 'donna', online_bookable: true, staff: ['Luca', 'Chiara'], online_staff: ['Luca', 'Chiara'], quick_pick: false },
+  { category: 'Trattamenti per cute e capello', name: 'Trattamento di keratina e piega media', short_name: 'KPM', color: '#0c0249', price_cents: 13000, work_min: 120, processing_min: 0, mandatory: 'Piega Capelli Lunghi', gender: 'donna', audience: 'donna', online_bookable: true, staff: ['Luca', 'Chiara', 'Marta'], online_staff: ['Luca', 'Chiara', 'Marta'], quick_pick: false },
   { category: 'Trattamenti per cute e capello', name: 'Trattamento Repair', short_name: 'REP', color: '#499ed3', price_cents: 2500, work_min: 30, processing_min: 30, mandatory: 'Piega Capelli Lunghi', gender: 'donna', audience: 'donna', online_bookable: true, staff: ALL_STAFF, online_staff: ALL_STAFF, quick_pick: false },
-  { category: 'Trattamenti per cute e capello', name: 'Trattamento Scrub Capelli', short_name: 'SCR', color: '#c40263', price_cents: 1000, work_min: 30, processing_min: 0, mandatory: 'Piega Capelli Lunghi', gender: 'unisex', audience: 'donna', online_bookable: true, staff: ['Chiara', 'Marta'], online_staff: ['Chiara', 'Marta'], quick_pick: false },
+  { category: 'Trattamenti per cute e capello', name: 'Trattamento Scrub Capelli', short_name: 'SCR', color: '#c40263', price_cents: 1000, work_min: 30, processing_min: 0, mandatory: 'Piega Capelli Lunghi', gender: 'donna', audience: 'donna', online_bookable: true, staff: ['Chiara', 'Marta'], online_staff: ['Chiara', 'Marta'], quick_pick: false },
 ];
 
 const norm = s => String(s).normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('it-IT');
