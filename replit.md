@@ -16,7 +16,7 @@ Sito del salone, prenotazioni online e gestionale in italiano (Mottola, TA).
 - `npm start` esegue `node server/index.js`.
 - Richiede `DATABASE_URL`, gestito dal database PostgreSQL del progetto.
 - In sviluppo l'applicazione applica le proprie migrazioni (`server/migrations`). In pubblicazione (`REPLIT_DEPLOYMENT=1`) lo schema è gestito da Publish: l'avvio verifica in sola lettura le tabelle e colonne necessarie, senza ripetere le migrazioni. Non impostare `REPLIT_DATABASE_MIGRATIONS=app`.
-- Al primo avvio, se il tenant manca, `server/seed.js` crea anagrafica, sede, operatori, catalogo di 31 servizi e l'accesso del titolare.
+- Al primo avvio, se il tenant manca, `server/seed.js` crea anagrafica, sede, operatori, catalogo di 23 servizi e l'accesso del titolare.
 - Sito pubblico: `/`. Prenotazione: `/prenota`. Area clienti: `/area-clienti`. Gestionale: `/admin`. Stato: `/healthz`.
 
 ## Accesso al gestionale

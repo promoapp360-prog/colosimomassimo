@@ -64,8 +64,8 @@ test('catalog, processing, prices and historical appointments stay isolated and 
     const before=await q.one('SELECT * FROM appointment_services WHERE appointment_id=$1',[legacyAppt.id]);
     const busyBefore=await q.many('SELECT * FROM busy_blocks WHERE appointment_id=$1 ORDER BY id',[legacyAppt.id]);
     const catalog=require('../server/lib/service-catalog'),plan=await catalog.preview(q,tenant);
-    assert.equal(plan.changes.length,31);
-    const applied=await db.tx(c=>catalog.apply(c,tenant,plan.token));assert.equal(applied.created,30);assert.equal(applied.updated,1);
+    assert.equal(plan.changes.length,23);
+    const applied=await db.tx(c=>catalog.apply(c,tenant,plan.token));assert.equal(applied.created,22);assert.equal(applied.updated,1);
     const after=await q.one('SELECT * FROM appointment_services WHERE appointment_id=$1',[legacyAppt.id]);assert.deepEqual(after,before);
     assert.deepEqual(await q.many('SELECT * FROM busy_blocks WHERE appointment_id=$1 ORDER BY id',[legacyAppt.id]),busyBefore);
     await request('PUT',`/api/admin/r/services/${legacy.id}`,{has_processing:true,processing_start_min:5,processing_min:10,processing_after_min:5});

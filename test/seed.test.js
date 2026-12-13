@@ -22,7 +22,7 @@ test('il seed crea solo anagrafica, operatori segnaposto e accesso, senza dati d
     replaceModule('../server/lib/auth', { hashPassword: p => `isolated-hash:${p}` }),
     replaceModule('../server/lib/notifications', { ensureTemplates: async () => {} }),
     replaceModule('../server/lib/log', { info: () => {} }),
-    replaceModule('../server/lib/service-catalog', { ...realCatalog, preview: async () => ({ token: 't' }), apply: async () => ({ created: 31 }) }),
+    replaceModule('../server/lib/service-catalog', { ...realCatalog, preview: async () => ({ token: 't' }), apply: async () => ({ created: 23 }) }),
   ];
   const oldPassword = process.env.ADMIN_PASSWORD;
   const oldTenant = process.env.DEFAULT_TENANT;
@@ -40,6 +40,7 @@ test('il seed crea solo anagrafica, operatori segnaposto e accesso, senza dati d
     assert.equal(settings.contact.city, 'Mottola');
     assert.equal(settings.contact.province, 'TA');
     assert.equal(settings.contact.phone, '+39 331 397 0393');
+    assert.equal(settings.contact.whatsapp, '+39 331 397 0393');
     assert.equal(settings.contact.instagram, 'https://www.instagram.com/colosimomassimo/');
     assert.equal(settings.brand.tagline, 'Parrucchieri dal 1954');
     assert.deepEqual(settings.hours[0], []);
@@ -61,9 +62,9 @@ test('il seed crea solo anagrafica, operatori segnaposto e accesso, senza dati d
   }
 });
 
-test('il catalogo servizi ha 31 voci, tre operatori e nessuna data o assenza precompilata', () => {
+test('il catalogo servizi ha 23 voci, tre operatori e nessuna data o assenza precompilata', () => {
   const catalog = require('../server/lib/service-catalog');
-  assert.equal(catalog.CATALOG.length, 31);
+  assert.equal(catalog.CATALOG.length, 23);
   assert.deepEqual(catalog.ALL_STAFF, ['Luca', 'Chiara', 'Marta']);
   assert.deepEqual(catalog.SPECIAL_OPENINGS, []);
   assert.deepEqual(catalog.KNOWN_ABSENCES, []);

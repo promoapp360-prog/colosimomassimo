@@ -22,8 +22,8 @@ const STAFF_SCHEDULES = { Luca: WORK_WEEK, Chiara: WORK_WEEK, Marta: WORK_WEEK }
 // Nessuna assenza precompilata: si inseriscono da Staff → Assenze.
 const KNOWN_ABSENCES = [];
 
-// 31 servizi del catalogo standard, con prezzi, durate, posa, correlati e colori modificabili dal gestionale.
-// Scelta veloce (quick_pick): Arpège, Colore senza ammoniaca, Riflessante, Riflessante Uomo,
+// 23 servizi del catalogo (solo donna e bambina), con prezzi, durate, posa, correlati e colori modificabili dal gestionale.
+// Scelta veloce (quick_pick): Arpège, Colore senza ammoniaca, Riflessante,
 // Balayage, Piega Capelli Corti, Piega Capelli Lunghi, Trattamento Relax, Taglio Donna.
 const CATALOG = [
   // ACCONCIATURA
@@ -32,14 +32,12 @@ const CATALOG = [
   { category: 'Acconciatura', name: 'Acconciatura Sposa + 1 prova', short_name: 'ASP', color: '#9e76b2', price_cents: 100, work_min: 60, processing_min: 0, mandatory: null, gender: 'unisex', audience: 'donna', online_bookable: false, staff: ['Luca'], online_staff: [], quick_pick: false },
 
   // BARBA
-  { category: 'Barba', name: 'Rasatura Barba', short_name: 'BRB', color: '#3945e6', price_cents: 500, work_min: 15, processing_min: 0, mandatory: null, gender: 'uomo', audience: 'uomo', online_bookable: true, staff: ['Luca'], online_staff: ['Luca'], quick_pick: false },
 
   // COLORE
   { category: 'Colore', name: 'Arpège', short_name: 'ARP', color: '#f7cd09', price_cents: 7000, work_min: 60, processing_min: 30, mandatory: 'Piega Capelli Lunghi', gender: 'donna', audience: 'donna', online_bookable: true, staff: ['Luca'], online_staff: [], quick_pick: true },
   { category: 'Colore', name: 'Colore senza ammoniaca', short_name: 'CSA', color: '#f11a1f', price_cents: 2600, work_min: 30, processing_min: 30, mandatory: 'Piega Capelli Lunghi', gender: 'donna', audience: 'donna', online_bookable: true, staff: ALL_STAFF, online_staff: ['Chiara', 'Marta'], quick_pick: true },
   { category: 'Colore', name: 'Colore vegano', short_name: 'CVE', color: '#a1ce33', price_cents: 3000, work_min: 30, processing_min: 30, mandatory: 'Piega Capelli Lunghi', gender: 'unisex', audience: 'donna', online_bookable: false, staff: ALL_STAFF, online_staff: ['Chiara', 'Marta'], quick_pick: false },
   { category: 'Colore', name: 'Riflessante', short_name: 'RIF', color: '#e1be40', price_cents: 2000, work_min: 30, processing_min: 15, mandatory: 'Piega Capelli Lunghi', gender: 'donna', audience: 'donna', online_bookable: true, staff: ALL_STAFF, online_staff: ['Chiara', 'Marta'], quick_pick: true },
-  { category: 'Colore', name: 'Riflessante Uomo', short_name: 'RFU', color: '#f11a1f', price_cents: 2000, work_min: 15, processing_min: 15, mandatory: 'Piega Uomo', gender: 'uomo', audience: 'uomo', online_bookable: true, staff: ['Luca'], online_staff: ['Luca'], quick_pick: true },
 
   // COLPI DI SOLE
   { category: 'Colpi di Sole', name: 'Balayage', short_name: 'BAL', color: '#f7cd09', price_cents: 6000, work_min: 60, processing_min: 15, mandatory: 'Riflessante', gender: 'donna', audience: 'donna', online_bookable: true, staff: ['Luca', 'Chiara'], online_staff: ['Luca', 'Chiara'], quick_pick: true },
@@ -55,8 +53,6 @@ const CATALOG = [
   { category: 'Piega', name: 'Piega bambina', short_name: 'PGB', color: '#9dcf86', price_cents: 1000, work_min: 30, processing_min: 0, mandatory: null, gender: 'unisex', audience: 'bambino', online_bookable: true, staff: ['Chiara', 'Marta'], online_staff: ['Chiara', 'Marta'], quick_pick: false },
   { category: 'Piega', name: 'Piega Capelli Corti', short_name: 'PC', color: '#21b346', price_cents: 1200, work_min: 30, processing_min: 0, mandatory: null, gender: 'unisex', audience: 'donna', online_bookable: true, staff: ALL_STAFF, online_staff: ['Chiara', 'Marta'], quick_pick: true },
   { category: 'Piega', name: 'Piega Capelli Lunghi', short_name: 'PL', color: '#a1ce33', price_cents: 1400, work_min: 45, processing_min: 0, mandatory: null, gender: 'unisex', audience: 'donna', online_bookable: true, staff: ALL_STAFF, online_staff: ['Chiara', 'Marta'], quick_pick: true },
-  { category: 'Piega', name: 'Piega Uomo', short_name: 'PU', color: '#3945e6', price_cents: 1000, work_min: 30, processing_min: 0, mandatory: null, gender: 'uomo', audience: 'uomo', online_bookable: true, staff: ['Luca'], online_staff: ['Luca'], quick_pick: false },
-  { category: 'Piega', name: 'Stiratura Brasiliana Uomo', short_name: 'SBU', color: '#0c0249', price_cents: 100, work_min: 45, processing_min: 0, mandatory: 'Piega Uomo', gender: 'uomo', audience: 'uomo', online_bookable: true, staff: ['Luca'], online_staff: ['Luca'], quick_pick: false },
 
   // STIRATURA CAPELLI
   { category: 'Stiratura Capelli', name: 'Trattamento Relax', short_name: 'RLX', color: '#499ed3', price_cents: 3500, work_min: 30, processing_min: 30, mandatory: 'Piega Capelli Lunghi', gender: 'unisex', audience: 'donna', online_bookable: false, staff: ['Luca', 'Marta'], online_staff: [], quick_pick: true },
@@ -66,12 +62,8 @@ const CATALOG = [
 
   // TAGLIO BAMBINI E TEENAGER
   { category: 'Taglio Bambini e Teenager', name: 'Taglio bambina', short_name: 'TGB', color: '#00b4d8', price_cents: 1700, work_min: 30, processing_min: 0, mandatory: 'Piega bambina', gender: 'donna', audience: 'bambino', online_bookable: true, staff: ['Luca', 'Chiara'], online_staff: ['Luca', 'Chiara'], quick_pick: false },
-  { category: 'Taglio Bambini e Teenager', name: 'Taglio Bimbo', short_name: 'TGM', color: '#499ed3', price_cents: 1000, work_min: 30, processing_min: 0, mandatory: null, gender: 'uomo', audience: 'bambino', online_bookable: false, staff: ['Luca'], online_staff: ['Luca'], quick_pick: false },
-  { category: 'Taglio Bambini e Teenager', name: 'Taglio bimbo con Shampoo (comprensivo di piega)', aliases: ['Taglio bimbo con Shampoo'], short_name: 'TBS', color: '#499ed3', price_cents: 1500, work_min: 45, processing_min: 0, mandatory: null, gender: 'uomo', audience: 'bambino', online_bookable: true, staff: ['Luca', 'Chiara'], online_staff: ['Luca', 'Chiara'], quick_pick: false },
 
   // TAGLIO UOMO
-  { category: 'Taglio Uomo', name: 'Taglio e piega uomo', short_name: 'TPU', color: '#3945e6', price_cents: 1700, work_min: 45, processing_min: 0, mandatory: null, gender: 'uomo', audience: 'uomo', online_bookable: true, staff: ['Luca'], online_staff: ['Luca'], quick_pick: false },
-  { category: 'Taglio Uomo', name: 'Taglio Uomo', short_name: 'TU', color: '#499ed3', price_cents: 1000, work_min: 30, processing_min: 0, mandatory: 'Piega Uomo', gender: 'uomo', audience: 'uomo', online_bookable: true, staff: ['Luca'], online_staff: ['Luca'], quick_pick: false },
 
   // TRATTAMENTI PER CUTE E CAPELLO
   { category: 'Trattamenti per cute e capello', name: 'Keratina', short_name: 'KER', color: '#f6f6f7', price_cents: 100, work_min: 45, processing_min: 30, mandatory: null, gender: 'donna', audience: 'donna', online_bookable: true, staff: ['Luca', 'Chiara'], online_staff: ['Luca', 'Chiara'], quick_pick: false },
@@ -191,7 +183,7 @@ async function apply(q, tenant, token) {
     serviceIdByName.set(norm(change.name), change.id);
   }
 
-  // Disattiva (senza cancellare) i vecchi servizi fuori dai 31
+  // Disattiva (senza cancellare) i vecchi servizi fuori dai 23
   const activeIds = [...serviceIdByName.values()];
   if (activeIds.length) {
     await q.query(

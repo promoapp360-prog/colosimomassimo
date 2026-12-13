@@ -52,10 +52,9 @@ test('flusso completo', async t => {
   const cat = (await api('GET', '/api/public/catalog')).data;
   const colore = cat.services.find(s => s.name === 'Colore senza ammoniaca');
   const piega = cat.services.find(s => s.name === 'Piega Capelli Lunghi'); // servizio obbligatorio con il colore
-  const taglioUomo = cat.services.find(s => s.name === 'Taglio e piega uomo');
   const staffByName = n => cat.staff.find(x => x.name === n).id;
   const selectedStaff = staffByName('Chiara'); // abilitata online al colore
-  const menStaff = staffByName('Luca'); // unico operatore abilitato ai servizi uomo
+  const menStaff = staffByName('Marta'); // operatrice per la piega singola (45 min, 14 €)
   const date = nextOpenDate();
 
   await t.test('disponibilità rispetta gli orari', async () => {
@@ -76,10 +75,10 @@ test('flusso completo', async t => {
   });
 
   await t.test('il servizio occupa l’operatore per tutta la durata pubblicata', async () => {
-    const q = () => api('GET', `/api/public/availability?date=${date}&services=${taglioUomo.id}&staff=${menStaff}`).then(r => r.data.slots.map(s => s.time));
+    const q = () => api('GET', `/api/public/availability?date=${date}&services=${piega.id}&staff=${menStaff}`).then(r => r.data.slots.map(s => s.time));
     const before = await q();
     assert.ok(before.includes('10:15') && before.includes('09:45'), 'prima della prenotazione gli orari sono liberi');
-    const r = await api('POST', '/api/public/book', { date, time: '10:15', staff_id: menStaff, services: [taglioUomo.id], first_name: 'Carlo', last_name: 'Neri', phone: '3335550000', email: 'carlo@example.com', consent_privacy: true, request_key: 'e2e-request-key-0003' });
+    const r = await api('POST', '/api/public/book', { date, time: '10:15', staff_id: menStaff, services: [piega.id], first_name: 'Carlo', last_name: 'Neri', phone: '3335550000', email: 'carlo@example.com', consent_privacy: true, request_key: 'e2e-request-key-0003' });
     assert.strictEqual(r.status, 200, JSON.stringify(r.data));
     const times = await q();
     assert.ok(times.includes('09:30') && times.includes('11:00'), 'gli orari adiacenti restano disponibili');
@@ -87,7 +86,7 @@ test('flusso completo', async t => {
   });
 
   await t.test('privacy obbligatoria', async () => {
-    const r = await api('POST', '/api/public/book', { date, time: '14:00', services: [taglioUomo.id], first_name: 'X', last_name: 'Y', phone: '3330000001' });
+    const r = await api('POST', '/api/public/book', { date, time: '14:00', services: [piega.id], first_name: 'X', last_name: 'Y', phone: '3330000001' });
     assert.strictEqual(r.status, 400);
   });
 
@@ -122,10 +121,10 @@ test('flusso completo', async t => {
   await t.test('agenda: appuntamento manuale, conflitto, drag&drop con versione', async () => {
     const ag = (await api('GET', `/api/admin/agenda?from=${date}&to=${date}`, null, { auth: true })).data;
     staffId = menStaff;
-    const r = await api('POST', '/api/admin/appointments', { date, time: '15:00', staff_id: staffId, service_ids: [taglioUomo.id], customer: { first_name: 'Dario', last_name: 'Blu', phone: '3471112222' } }, { auth: true });
+    const r = await api('POST', '/api/admin/appointments', { date, time: '15:00', staff_id: staffId, service_ids: [piega.id], customer: { first_name: 'Dario', last_name: 'Blu', phone: '3471112222' } }, { auth: true });
     assert.strictEqual(r.status, 200, JSON.stringify(r.data));
     apptId = r.data.appointment.id;
-    const clash = await api('POST', '/api/admin/appointments', { date, time: '15:15', staff_id: staffId, service_ids: [taglioUomo.id], customer: { first_name: 'E', phone: '3471113333' } }, { auth: true });
+    const clash = await api('POST', '/api/admin/appointments', { date, time: '15:15', staff_id: staffId, service_ids: [piega.id], customer: { first_name: 'E', phone: '3471113333' } }, { auth: true });
     assert.strictEqual(clash.status, 409);
     const v = r.data.appointment.version;
     const mv = await api('PATCH', `/api/admin/appointments/${apptId}`, { date, time: '16:00', version: v }, { auth: true });
@@ -141,23 +140,23 @@ test('flusso completo', async t => {
     // La cassa accetta solo appuntamenti di oggi, passati o di domani: ne creo uno nell'ultimo giorno di apertura.
     let payDate = U.todayLocal();
     while (![2, 3, 4, 5].includes(U.weekdayOf(payDate))) payDate = U.addDays(payDate, -1);
-    const payAppt = await api('POST', '/api/admin/appointments', { date: payDate, time: '09:00', staff_id: menStaff, service_ids: [taglioUomo.id], customer: { first_name: 'Cassa', last_name: 'Prova', phone: '3470009999' } }, { auth: true });
+    const payAppt = await api('POST', '/api/admin/appointments', { date: payDate, time: '09:00', staff_id: menStaff, service_ids: [piega.id], customer: { first_name: 'Cassa', last_name: 'Prova', phone: '3470009999' } }, { auth: true });
     assert.strictEqual(payAppt.status, 200, JSON.stringify(payAppt.data));
     let sale = (await api('POST', '/api/admin/sales', { appointment_id: payAppt.data.appointment.id }, { auth: true })).data;
     assert.ok(sale.items, JSON.stringify(sale));
     assert.strictEqual(sale.items.length, 1);
     sale = (await api('POST', `/api/admin/sales/${sale.id}/items`, { kind: 'prodotto', ref_id: prod.id, qty: 2 }, { auth: true })).data;
-    assert.strictEqual(sale.total_cents, 1700 + 2500);
+    assert.strictEqual(sale.total_cents, 1400 + 2500);
     const bad = await api('POST', `/api/admin/sales/${sale.id}/close`, { payments: [{ method: 'contanti', amount_euro: '10' }] }, { auth: true });
     assert.strictEqual(bad.status, 400, 'i pagamenti devono coprire il totale');
-    const closed = await api('POST', `/api/admin/sales/${sale.id}/close`, { payments: [{ method: 'contanti', amount_euro: '17' }, { method: 'carta', amount_euro: '25' }] }, { auth: true });
+    const closed = await api('POST', `/api/admin/sales/${sale.id}/close`, { payments: [{ method: 'contanti', amount_euro: '14' }, { method: 'carta', amount_euro: '25' }] }, { auth: true });
     assert.strictEqual(closed.status, 200, JSON.stringify(closed.data));
-    assert.strictEqual(closed.data.points_earned, 42);
+    assert.strictEqual(closed.data.points_earned, 39);
     const p2 = (await api('GET', `/api/admin/r/products/${prod.id}`, null, { auth: true })).data;
     assert.strictEqual(p2.stock, 8);
     const appt = (await api('GET', `/api/admin/appointments/${payAppt.data.appointment.id}`, null, { auth: true })).data;
     assert.strictEqual(appt.status, 'completato');
-    const cs = (await api('POST', '/api/admin/cash/close', { counted: '117' }, { auth: true })).data;
+    const cs = (await api('POST', '/api/admin/cash/close', { counted: '114' }, { auth: true })).data;
     assert.strictEqual(cs.difference_cents, 0);
   });
 
@@ -179,9 +178,9 @@ test('flusso completo', async t => {
 
   await t.test('dashboard e report calcolati dai dati', async () => {
     const d = (await api('GET', `/api/admin/dashboard?from=${U.todayLocal()}&to=${U.todayLocal()}`, null, { auth: true })).data;
-    assert.strictEqual(d.finance.today, 4200 + 5000 + 2600);
+    assert.strictEqual(d.finance.today, 3900 + 5000 + 2600);
     const rep = (await api('GET', `/api/admin/reports?from=${U.todayLocal()}&to=${U.todayLocal()}`, null, { auth: true })).data;
-    assert.strictEqual(rep.totals.revenue, 11800);
+    assert.strictEqual(rep.totals.revenue, 11500);
   });
 
   await t.test('ruoli: operatore senza accesso alla cassa', async () => {

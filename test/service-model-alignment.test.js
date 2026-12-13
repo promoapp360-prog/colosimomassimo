@@ -6,10 +6,10 @@ const { randomUUID } = require('node:crypto');
 const catalog = require('../server/lib/service-catalog');
 const pricing = require('../server/lib/service-pricing');
 
-test('catalogo servizi ha esattamente 31 servizi con colori RGB e tempi coerenti', () => {
-  assert.equal(catalog.CATALOG.length, 31);
+test('catalogo servizi ha esattamente 23 servizi con colori RGB e tempi coerenti', () => {
+  assert.equal(catalog.CATALOG.length, 23);
   const names = new Set(catalog.CATALOG.map(s => catalog.norm(s.name)));
-  assert.equal(names.size, 31, 'Nessun nome duplicato nel catalogo');
+  assert.equal(names.size, 23, 'Nessun nome duplicato nel catalogo');
   for (const s of catalog.CATALOG) {
     assert.match(s.color, /^#[0-9a-f]{6}$/i, `Colore HEX non valido per ${s.name}`);
     assert.ok(s.short_name.length >= 2 && s.short_name.length <= 4, `Sigla non valida per ${s.name}`);
@@ -21,7 +21,6 @@ test('catalogo servizi ha esattamente 31 servizi con colori RGB e tempi coerenti
   assert.equal(byName('Piega Capelli Lunghi').color, '#a1ce33');
   assert.equal(byName('Piega Capelli Corti').color, '#21b346');
   assert.equal(byName('Colore senza ammoniaca').color, '#f11a1f');
-  assert.equal(byName('Taglio e piega uomo').color, '#3945e6');
 });
 
 test('timing diretto calcola durata = lavoro + posa e gestisce sanificazione e varianti', () => {
@@ -81,7 +80,7 @@ test('scheda servizio, correlati obbligatori, abilitazioni online per operatore 
     ));
     const plan = await catalog.preview(q, tenant);
     const applied = await db.tx(c => catalog.apply(c, tenant, plan.token));
-    assert.equal(applied.created, 31);
+    assert.equal(applied.created, 23);
 
     const router = new Router();
     require('../server/routes/admin-core')(router);
@@ -103,7 +102,7 @@ test('scheda servizio, correlati obbligatori, abilitazioni online per operatore 
     const colore = byName('Colore senza ammoniaca');
     const luca = staffByName('Luca');
     const chiara = staffByName('Chiara');
-    const rasatura = byName('Rasatura Barba');
+    const keratina = byName('Keratina');
 
     const candsSalone = await B.staffCandidates(q, tenant.id, [colore], null, { publicMode: false });
     assert.equal(candsSalone.length, 3);
@@ -111,9 +110,9 @@ test('scheda servizio, correlati obbligatori, abilitazioni online per operatore 
     assert.equal(candsOnline.length, 2);
     assert.ok(!candsOnline.some(s => s.id === luca.id));
 
-    // 2. Servizio riservato a un solo operatore (Rasatura Barba) -> solo Luca
-    const candsRasatura = await B.staffCandidates(q, tenant.id, [rasatura], null, { publicMode: false });
-    assert.deepEqual(candsRasatura.map(c => c.id), [luca.id]);
+    // 2. Servizio riservato a due operatori (Keratina) -> Luca e Chiara
+    const candsRasatura = await B.staffCandidates(q, tenant.id, [keratina], null, { publicMode: false });
+    assert.deepEqual(candsRasatura.map(c => c.id).sort(), [luca.id, chiara.id].sort());
 
     // 3. Correlato obbligatorio presente sul catalogo pubblico e admin
     const piegaLunga = byName('Piega Capelli Lunghi');

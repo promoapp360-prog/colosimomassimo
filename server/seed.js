@@ -1,7 +1,7 @@
 'use strict';
 /*
  * Seed iniziale del tenant Massimo Colosimo Parrucchieri (Mottola, TA).
- * Crea: anagrafica salone, sede, tre operatori segnaposto, catalogo servizi (31 voci con prezzi,
+ * Crea: anagrafica salone, sede, tre operatori segnaposto, catalogo servizi (23 voci con prezzi,
  * durate, posa, correlati e abilitazioni operatori) e l'accesso del titolare.
  * Nessun dato dimostrativo: clienti e appuntamenti nascono vuoti.
  * Operatori, orari e prezzi sono modificabili dal gestionale (Staff, Impostazioni, Servizi e listino).
@@ -19,7 +19,7 @@ const SETTINGS = {
   brand: { name: 'Massimo Colosimo Parrucchieri', tagline: 'Parrucchieri dal 1954', primary: '#1c2430', accent: '#b08d57', background: '#f7f5f1',
     font_heading: 'Poppins', font_body: 'Poppins', logo_url: '' },
   contact: {
-    address: 'Via Risorgimento, 185', city: 'Mottola', zip: '74017', province: 'TA', phone: '+39 331 397 0393', whatsapp: '', email: '',
+    address: 'Via Risorgimento, 185', city: 'Mottola', zip: '74017', province: 'TA', phone: '+39 331 397 0393', whatsapp: '+39 331 397 0393', email: '',
     maps_url: '', lat: null, lng: null,
     instagram: 'https://www.instagram.com/colosimomassimo/', facebook: '', tiktok: '', legal_name: '', vat: '',
   },

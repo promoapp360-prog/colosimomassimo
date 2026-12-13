@@ -75,13 +75,13 @@ export async function importServiceCatalog(onSaved) {
   const plan = await get('/api/admin/service-catalog/preview');
   let confirmed = false;
   const check = h('input', { type: 'checkbox', onchange: e => { confirmed = e.target.checked; apply.disabled = !confirmed; } });
-  const apply = button('Applica catalogo servizi (31 servizi)', async () => {
+  const apply = button('Applica catalogo servizi (23 servizi)', async () => {
     if (!confirmed) return;
     const result = await post('/api/admin/service-catalog/apply', { token: plan.token, confirm: true });
     await d.close(); invalidate('services'); invalidate('categories'); invalidate('staff'); await onSaved(); toast(result.message, 'ok');
   }, 'btn primary'); apply.disabled = true;
   const d = modal({
-    title: 'Anteprima catalogo servizi (31 servizi)',
+    title: 'Anteprima catalogo servizi (23 servizi)',
     size: 'wide',
     body: h('div', { class: 'stack' },
       h('p', { text: 'Aggiorna i servizi esistenti senza duplicarli e aggiunge i mancanti con colori distinti, tempi di posa, trattamenti correlati obbligatori e abilitazioni operatori. Clienti e appuntamenti esistenti non vengono toccati.' }),
