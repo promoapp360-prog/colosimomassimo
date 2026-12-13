@@ -17,7 +17,7 @@ const INITIAL_PASSWORD = process.env.ADMIN_PASSWORD || 'promoapp';
 
 const SETTINGS = {
   brand: { name: 'Massimo Colosimo Parrucchieri', tagline: 'Parrucchieri dal 1954', primary: '#1c2430', accent: '#b08d57', background: '#f7f5f1',
-    font_heading: 'Poppins', font_body: 'Poppins', logo_url: '' },
+    font_heading: 'Cormorant Garamond', font_body: 'Jost', logo_url: '' },
   contact: {
     address: 'Via Risorgimento, 185', city: 'Mottola', zip: '74017', province: 'TA', phone: '+39 331 397 0393', whatsapp: '+39 331 397 0393', email: '',
     maps_url: '', lat: null, lng: null,
@@ -29,7 +29,7 @@ const SETTINGS = {
   site: {
     hero_title: 'Dal 1954, il tuo stile in buone mani.',
     hero_subtitle: 'Taglio, piega, colore e trattamenti per capelli a Mottola. Scopri i servizi di Massimo Colosimo Parrucchieri e prenota il tuo appuntamento.',
-    hero_image: '',
+    hero_image: '/assets/hero-taglio-donna.jpg',
     about_title: 'Una tradizione che continua dal 1954',
     about_text: 'Nel nostro salone a Mottola ci prendiamo cura dei tuoi capelli con taglio, piega, colore e trattamenti. Raccontaci il look che desideri: ti aiutiamo a trovare il servizio più adatto a te.\n\nDal 1954 accogliamo i nostri clienti con attenzione e professionalità, per consigliarti e dedicarci al tuo stile.',
     about_image: '',

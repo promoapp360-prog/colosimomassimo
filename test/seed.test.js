@@ -45,7 +45,7 @@ test('il seed crea solo anagrafica, operatori segnaposto e accesso, senza dati d
     assert.equal(settings.brand.tagline, 'Parrucchieri dal 1954');
     assert.deepEqual(settings.hours[0], []);
     for (const day of [2, 3, 4, 5, 6]) assert.deepEqual(settings.hours[day], [['08:30', '19:00']]);
-    assert.equal(settings.site.hero_image, '');
+    assert.equal(settings.site.hero_image, '/assets/hero-taglio-donna.jpg');
     assert.equal(settings.site.google_rating, 0);
     assert.equal(settings.site.instagram_post_1, '');
     assert.deepEqual(queries.filter(q => q.sql.includes('INSERT INTO staff')).map(q => q.params[1]), ['Luca', 'Chiara', 'Marta']);

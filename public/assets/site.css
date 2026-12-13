@@ -344,3 +344,30 @@ body:not(.page-book) .mobile-bar{background:color-mix(in srgb,var(--bg) 96%,tran
   body:not(.page-book) *::after{scroll-behavior:auto!important;transition:none!important}
   body:not(.page-book) :is(.btn,.aud-card,.gallery img):hover{transform:none!important}
 }
+
+/* hero editoriale: foto a destra che sfuma nel blu, titolo serif grande */
+body:not(.page-book) .hero{background:#070a14;min-height:min(86vh,820px);align-items:center}
+body:not(.page-book) .hero-media{left:34%}
+body:not(.page-book) .hero-media img{width:100%;height:100%;object-fit:cover;object-position:62% 18%;opacity:1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+body:not(.page-book) .hero::after{background:linear-gradient(180deg,rgba(7,10,20,.55) 0,rgba(7,10,20,0) 22%,rgba(7,10,20,0) 80%,rgba(7,10,20,.6) 100%)}
+body:not(.page-book) .hero-content{padding-top:clamp(110px,15vh,160px);padding-bottom:clamp(56px,9vh,96px)}
+body:not(.page-book) .hero .eyebrow{display:flex;align-items:center;gap:14px;text-transform:none;letter-spacing:.03em;font-size:1.02rem;font-weight:400;color:#d9bd8a}
+body:not(.page-book) .hero .eyebrow::before{content:"";width:46px;height:1px;background:#b08d57}
+body:not(.page-book) .hero h1{font-weight:500;font-size:clamp(2.9rem,6.4vw,5.6rem);line-height:1;letter-spacing:-.012em;max-width:12ch;text-wrap:balance;margin-bottom:.45em}
+body:not(.page-book) .hero .lead{font-weight:400;font-size:clamp(1.05rem,1.5vw,1.22rem);color:rgba(255,255,255,.82);max-width:44ch}
+body:not(.page-book) .hero .btn-primary{background:#b08d57;color:#0b1018;box-shadow:0 10px 28px rgba(176,141,87,.28)}
+body:not(.page-book) .hero .btn-primary:hover{background:#c29f66}
+body:not(.page-book) .hero .btn-light{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.42);box-shadow:none}
+body:not(.page-book) .hero .btn-light:hover{background:rgba(255,255,255,.1)}
+body:not(.page-book) .hero-facts{color:rgba(255,255,255,.78);font-weight:400}
+.logo-text,.footer-brand{font-weight:600}
+@media (max-width:860px){
+  body:not(.page-book) .hero{align-items:flex-end}
+  body:not(.page-book) .hero-media{left:0}
+  body:not(.page-book) .hero-media img{object-position:70% 10%;-webkit-mask-image:none;mask-image:none;opacity:.62}
+  body:not(.page-book) .hero::after{background:linear-gradient(180deg,rgba(7,10,20,.35) 0,rgba(7,10,20,.1) 30%,rgba(7,10,20,.92) 100%)}
+  body:not(.page-book) .hero h1{font-size:clamp(2.6rem,12vw,3.6rem);max-width:11ch}
+}
+body:not(.page-book) .hero-content{width:100%;margin-inline:auto}
+body:not(.page-book) .hero h1{font-variant-numeric:lining-nums}
+@media (max-width:860px){body:not(.page-book) .hero-media img{object-position:88% 8%;opacity:.7}}
